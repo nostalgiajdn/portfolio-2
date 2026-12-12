@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<!--
+  DROP-IN FILES (put these in your Vercel project; anything missing shows a placeholder)
+  /favicon.png                         512x512 PNG
+  /resume.pdf                          your resume
+  /images/og.jpg                       1200x630 link preview image
+  /images/nostalgia-logo.png           transparent PNG, square, about 512x512
+  /images/work/superbowl-lx.jpg        Selected Work photos, square, 1200x1200
+  /images/work/blxst-grandma.jpg
+  /images/work/karri-tour.jpg
+  /images/work/shoe-palace-licensed.jpg
+  /images/work/taaf-jacket.jpg
+  /images/work/barong-whang-od.jpg
+  /images/work/larry-june-blxst.jpg
+  /images/villains/01.png ... 06.png   product flats, 2000x2000 transparent PNG
+  /images/nostalgia/01.png ... 06.png   same specs
+  /images/tour-merch/01.png ... 06.png  same specs
+  /images/freelance/01.png ... 06.png   same specs
+  /videos/work/<same names>.mp4      optional project videos (H.264 MP4, under ~20 MB)
+  /images/worn-by/yg.jpg, blxst.jpg, toosii.jpg, shordie-boo.jpg, larry-june.jpg, karri.jpg   square, 400x400
+  Social links: search this file for href="#"
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jaden Yo-Eco | Creative Director</title>
+<meta name="description" content="Jaden Yo-Eco. Co-Founder and Creative Director of NOSTALGIA. Apparel design, brand creative, and artist management out of the Bay Area." />
+<meta name="theme-color" content="#1d4fa8" />
+<!-- Favicon: drop a 512x512 PNG at /favicon.png -->
+<link rel="icon" type="image/png" href="/favicon.png" />
+<!-- Link preview image for texts/socials: 1200x630 JPG at /images/og.jpg -->
+<meta property="og:image" content="/images/og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ui: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --pixel: "VT323", monospace;
+    --type: "Courier Prime", "Courier New", monospace;
+    --aqua-top: #8cc4fb;
+    --aqua-bot: #1d79dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--ui);
+    font-size: 13px;
+    color: #1a1a1a;
+    overflow: hidden;
+    cursor: default;
+    background:
+      radial-gradient(ellipse 60% 55% at 72% 40%, rgba(40,170,220,.55), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 90% 95%, rgba(10,140,120,.7), transparent 70%),
+      linear-gradient(135deg, #2a47a6 0%, #1462c4 30%, #0d86c4 60%, #0c8a8c 100%);
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: default; }
+  ::selection { background: #b5d5ff; }
+
+  /* ================= MENU BAR ================= */
+  .menubar {
+    position: fixed; top: 0; left: 0; right: 0; height: 22px;
+    background: linear-gradient(#fbfbfb, #e4e4e4);
+    border-bottom: 1px solid #a8a8a8;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    display: flex; align-items: center; z-index: 9999; user-select: none;
+    font-size: 14px;
+  }
+  .menu { position: relative; height: 100%; }
+  .menu > button { height: 100%; padding: 0 11px; }
+  .menu.logo > button { font-weight: 700; font-size: 16px; letter-spacing: .5px; padding: 0 16px 0 18px; }
+  .menu.open > button { background: linear-gradient(#5d8ff3, #2d62e0); color: #fff; }
+  .dropdown {
+    display: none; position: absolute; top: 22px; left: 0; min-width: 210px; padding: 4px 0;
+    background: rgba(246,246,246,.97); border: 1px solid rgba(0,0,0,.18);
+    border-radius: 0 0 5px 5px; box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  }
+  .menu.open .dropdown { display: block; }
+  .dropdown a, .dropdown button {
+    display: block; width: 100%; text-align: left; padding: 3px 20px; text-decoration: none; font-size: 14px;
+  }
+  .dropdown a:hover, .dropdown button:hover { background: linear-gradient(#5d8ff3, #2d62e0); color: #fff; }
+  .dropdown hr { border: 0; border-top: 1px solid #d6d6d6; margin: 5px 0; }
+  .status { margin-left: auto; display: flex; align-items: center; gap: 18px; padding-right: 14px; }
+  .status svg { width: 15px; height: 15px; display: block; }
+
+  /* ================= DESKTOP ICONS ================= */
+  .icons {
+    position: fixed; top: 40px; right: 26px; z-index: 1;
+    display: flex; flex-direction: column; gap: 14px; align-items: center;
+  }
+  .icon { width: 110px; display: flex; flex-direction: column; align-items: center; gap: 6px; user-select: none; }
+  .tile {
+    width: 60px; height: 60px; border-radius: 12px 12px 10px 10px; position: relative;
+    background: linear-gradient(rgba(190,235,240,.55), rgba(120,200,215,.35));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tile::before { /* the little folder-tab bump */
+    content: ""; position: absolute; top: -5px; left: 10px; right: 10px; height: 10px;
+    border-radius: 8px 8px 0 0; background: rgba(190,235,240,.5);
+  }
+  .tile svg, .tile img { width: 38px; height: 38px; position: relative; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+  .tile img { object-fit: cover; border-radius: 3px; }
+  .logo-tile img { width: 46px; height: 46px; object-fit: contain; border-radius: 0; }
+  .logo-tile img + svg { display: none; } /* hide placeholder once the real logo loads */
+  .icon span {
+    font-family: var(--pixel); font-size: 19px; line-height: .95; color: #fff; text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,.8); padding: 1px 4px; border-radius: 3px; letter-spacing: .5px;
+  }
+  .icon.selected .tile { outline: 2px solid rgba(255,255,255,.45); outline-offset: 2px; background-color: rgba(0,0,0,.18); }
+  .icon.selected span { background: #3874d8; }
+
+  /* ================= WINDOWS ================= */
+  .window {
+    position: absolute; display: none; flex-direction: column;
+    background: #ececec; border-radius: 6px 6px 4px 4px; overflow: hidden;
+    box-shadow: 0 22px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.25);
+    max-height: calc(100vh - 140px); min-width: 300px;
+  }
+  .window.open { display: flex; }
+  .window:not(.active) { box-shadow: 0 10px 25px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.18); }
+  .titlebar {
+    height: 24px; flex: none; position: relative;
+    background: linear-gradient(#ebebeb, #cfcfcf);
+    border-bottom: 1px solid #9a9a9a;
+    display: flex; align-items: center; justify-content: center;
+    user-select: none; touch-action: none;
+  }
+  .window:not(.active) .titlebar { background: linear-gradient(#f6f6f6, #e8e8e8); border-bottom-color: #c4c4c4; }
+  .titlebar h2 { font-size: 14px; font-weight: 400; color: #333; }
+  .window:not(.active) .titlebar h2 { color: #8c8c8c; }
+  .lights { position: absolute; left: 9px; top: 5px; display: flex; gap: 8px; }
+  .lights button {
+    width: 14px; height: 14px; border-radius: 50%; position: relative;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.6);
+  }
+  .lights button::after { /* gloss */
+    content: ""; position: absolute; left: 3px; right: 3px; top: 1px; height: 5px; border-radius: 50%;
+    background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,0));
+  }
+  .l-close { background: radial-gradient(circle at 50% 75%, #ff8f7f, #d8261b 70%); }
+  .l-min   { background: radial-gradient(circle at 50% 75%, #ffe58a, #d99a00 70%); }
+  .l-max   { background: radial-gradient(circle at 50% 75%, #b6f07a, #3e9d1b 70%); }
+  .window:not(.active) .lights button { background: radial-gradient(circle at 50% 75%, #f1f1f1, #bdbdbd 70%); }
+  .lights:hover button.l-close::before { content: "×"; }
+  .lights:hover button.l-min::before { content: "–"; }
+  .lights:hover button.l-max::before { content: "+"; }
+  .lights button::before {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 700 11px/1 var(--ui); color: rgba(0,0,0,.55); z-index: 1;
+  }
+  .statusbar {
+    flex: none; height: 22px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px 0 14px; color: #555; font-size: 13px; position: relative;
+    background: linear-gradient(#e4e4e4, #cdcdcd); border-top: 1px solid #a5a5a5;
+  }
+  .statusbar::after { /* resize grip */
+    content: ""; position: absolute; right: 3px; bottom: 3px; width: 11px; height: 11px;
+    background: linear-gradient(135deg, transparent 45%, #8a8a8a 45% 52%, transparent 52% 65%, #8a8a8a 65% 72%, transparent 72%);
+  }
+  .content { flex: 1; overflow-y: auto; background: #fff; }
+  .content::-webkit-scrollbar { width: 15px; }
+  .content::-webkit-scrollbar-track { background: linear-gradient(90deg, #dcdcdc, #f6f6f6); border-left: 1px solid #c7c7c7; }
+  .content::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #6fb2f7, #2e7fe0 60%, #5aa5f2); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box;
+  }
+
+  /* Aqua pill button */
+  .aqua {
+    font-family: var(--ui); font-size: 15px; color: #fff; text-decoration: none; display: inline-block;
+    padding: 5px 16px; border-radius: 7px; white-space: nowrap; cursor: pointer;
+    background: linear-gradient(#a6d3fd 0%, #5aa6f5 48%, #2f86e6 52%, #4fa6f7 100%);
+    border: 1px solid #2b62b5;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.3);
+    text-shadow: 0 -1px 0 rgba(0,0,40,.35);
+  }
+  .aqua:active { background: linear-gradient(#7bb8f5 0%, #2f80df 48%, #1563c6 52%, #3a8fe8 100%); }
+  .aqua.gray {
+    color: #222; text-shadow: 0 1px 0 #fff; border-color: #8f8f8f;
+    background: linear-gradient(#ffffff 0%, #eaeaea 48%, #dcdcdc 52%, #f3f3f3 100%);
+  }
+
+  /* ================= TOUR-DATES STYLE WORK WINDOW ================= */
+  .split { display: flex; flex: 1; min-height: 0; }
+  .split .left { width: 54%; display: flex; flex-direction: column; background: #fffef6; border-right: 1px solid #cfcfcf; min-height: 0; }
+  .dayhead {
+    display: flex; align-items: center; gap: 16px; padding: 12px 14px;
+    background: #f3f2ec; border-bottom: 1px solid #d8d8d0; flex: none;
+  }
+  .cal {
+    width: 50px; height: 56px; border-radius: 6px; overflow: hidden; flex: none; text-align: center;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35);
+  }
+  .cal b { display: block; background: linear-gradient(#e2574c, #c0302a); color: #fff; font-size: 11px; padding: 3px 0 2px; }
+  .cal i { display: block; font-style: normal; font-size: 24px; color: #c0302a; padding-top: 2px; font-weight: 600; }
+  .dayhead h3 { font-size: 20px; font-weight: 600; color: #333; }
+  .rows { overflow-y: auto; flex: 1; background: #fffef6; }
+  .row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 70px;
+    border-bottom: 1px solid #efeee6; cursor: pointer;
+  }
+  .row.sel { background: #e6eefb; }
+  .row .meta { flex: 1; min-width: 0; }
+  .row .t { font-size: 17px; font-weight: 600; color: #222; }
+  .row .s { font-size: 14px; color: #666; margin-top: 2px; }
+  .row .yr { font-size: 12px; color: #999; margin-top: 2px; }
+  .right { flex: 1; background: #d4d4d4; display: flex; flex-direction: column; overflow-y: auto; }
+  .poster {
+    margin: 0 18px; flex: 1; background: #cfcfcf; display: flex; flex-direction: column; align-items: center;
+    padding: 22px 18px; text-align: center;
+    background-image: radial-gradient(rgba(0,0,0,.06) 1px, transparent 1px); background-size: 3px 3px;
+  }
+  .poster h4 { font-family: "Old English Text MT", "UnifrakturMaguntia", Georgia, serif; font-size: 30px; line-height: 1; color: #111; }
+  .poster .with { font-family: var(--type); font-size: 22px; margin: 4px 0 14px; }
+  .poster .frame {
+    width: 100%; aspect-ratio: 16 / 10; border: 3px solid #111; overflow: hidden; flex: none; position: relative;
+    display: flex; align-items: center; justify-content: center; background: #bdbdbd;
+  }
+  .poster .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster .frame video, .poster .frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain;
+  }
+  .poster .frame video { opacity: 0; transition: opacity .2s ease; }
+  .poster .frame video.ready { opacity: 1; }
+  .poster.fade { animation: posterIn .18s ease-out; }
+  @keyframes posterIn { from { opacity: 0; } to { opacity: 1; } }
+  .poster .frame .ph { font-family: var(--type); font-size: 14px; color: #333; }
+  .poster .facts { width: 100%; border-collapse: collapse; margin-top: 14px; font-family: var(--type); font-size: 14px; text-align: left; }
+  .poster .facts td { padding: 6px 0; border-top: 1px solid #999; vertical-align: top; }
+  .poster .facts td:first-child { width: 70px; font-weight: 700; }
+  .poster p { font-family: var(--type); font-size: 15px; line-height: 1.45; margin-top: 16px; text-align: left; }
+  .poster .tags { font-family: var(--type); font-size: 14px; margin-top: 14px; }
+  .poster .foot { font-family: var(--type); font-weight: 700; font-size: 14px; margin-top: 16px; letter-spacing: 1px; }
+
+  /* ================= TEXTEDIT / OTHER WINDOWS ================= */
+  .doc { padding: 26px 34px; font-size: 15px; line-height: 1.55; }
+  .doc h1 { font-size: 28px; font-weight: 600; margin-bottom: 2px; }
+  .doc .sub { color: #666; margin-bottom: 16px; }
+  .doc p + p { margin-top: 12px; }
+  .ruler { height: 26px; flex: none; background: linear-gradient(#f4f4f4, #e2e2e2); border-bottom: 1px solid #bbb;
+    background-image: repeating-linear-gradient(90deg, #999 0 1px, transparent 1px 12px); background-size: 100% 6px; background-repeat: repeat-x; background-position: 0 100%; }
+  .info { padding: 16px 18px; font-size: 14px; }
+  .info .head { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #ddd; margin-bottom: 8px; }
+  .info .head b { font-size: 16px; }
+  .info table { width: 100%; border-collapse: collapse; }
+  .info td { padding: 6px 0; border-bottom: 1px solid #eee; }
+  .info td:first-child { color: #777; text-align: right; padding-right: 14px; width: 48%; }
+  .info td:last-child { font-weight: 600; }
+  .namegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 22px; text-align: center; }
+  .namegrid div { font-size: 13px; }
+  .namegrid .av {
+    display: block; width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(#e6e6e6, #b9b9b9); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,.3);
+  }
+  .namegrid .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mail { padding: 0; }
+  .mail .field { display: flex; gap: 10px; padding: 7px 16px; border-bottom: 1px solid #e3e3e3; font-size: 14px; }
+  .mail .field span:first-child { color: #888; width: 60px; text-align: right; }
+  .mail .msg { padding: 16px; font-size: 15px; line-height: 1.5; }
+  .mail .actions { padding: 0 16px 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ================= DESIGN WORK (iPhoto style gallery) ================= */
+  .gal { display: flex; flex: 1; min-height: 0; }
+  .albums {
+    width: 200px; flex: none; overflow-y: auto; padding: 10px 0;
+    background: #e3e8ee; border-right: 1px solid #b9c0c8;
+  }
+  .albums h5 { font-size: 11px; font-weight: 700; color: #6d7a88; text-transform: uppercase; padding: 8px 14px 4px; }
+  .albums button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 5px 14px; font-size: 13px; cursor: pointer; }
+  .albums button svg { width: 18px; height: 18px; flex: none; }
+  .albums button.sel { background: linear-gradient(#6c9be8, #3b6fd0); color: #fff; font-weight: 600; }
+  .thumbs {
+    flex: 1; overflow-y: auto; padding: 22px; background: #fff;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px; align-content: start;
+  }
+  .thumb { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+  .thumb .pic {
+    width: 100%; aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.3); border: 4px solid #fff; outline: 1px solid #ccc; overflow: hidden;
+  }
+  .thumb .pic img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+  .thumb .pic .ph { font-size: 12px; color: #999; text-align: center; padding: 8px; }
+  .thumb span { font-size: 12px; text-align: center; color: #333; }
+  .thumb.sel .pic { outline: 3px solid #3b78e7; }
+  .gal-head { font-size: 22px; font-weight: 600; grid-column: 1 / -1; }
+  .gal-head small { display: block; font-size: 13px; font-weight: 400; color: #777; margin-top: 3px; }
+  .viewer { flex: 1; background: #f4f4f4; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 14px; }
+  .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .viewer .ph { color: #999; font-size: 14px; }
+  .vbar { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: linear-gradient(#e4e4e4, #c9c9c9); border-top: 1px solid #a5a5a5; }
+  .vbar .cap { flex: 1; text-align: center; font-size: 13px; color: #333; }
+
+  /* ================= DOCK ================= */
+  .dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; z-index: 9000; pointer-events: none; }
+  .dock {
+    pointer-events: auto; display: flex; align-items: flex-end; gap: 10px; padding: 8px 18px 10px;
+    background: linear-gradient(rgba(220,240,250,.55), rgba(150,200,220,.55));
+    border: 1px solid rgba(255,255,255,.55); border-bottom: 0; border-radius: 4px 4px 0 0;
+    box-shadow: 0 -2px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.7);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .dock button { position: relative; width: 58px; height: 62px; display: flex; align-items: flex-start; justify-content: center; transition: transform .15s ease; }
+  .dock button:hover { transform: translateY(-6px) scale(1.12); }
+  .dock svg { width: 54px; height: 54px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .dock button.running::after {
+    content: ""; position: absolute; bottom: -4px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+    background: radial-gradient(#d8f0ff, #3d8ee8); box-shadow: 0 0 5px #6cb8ff;
+  }
+  .dock button .tip {
+    position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%); white-space: nowrap; display: none;
+    background: rgba(0,0,0,.7); color: #fff; font-size: 13px; padding: 2px 10px; border-radius: 10px;
+  }
+  .dock button:hover .tip { display: block; }
+
+  /* ================= MOBILE ================= */
+  @media (max-width: 820px) {
+    body { overflow: auto; }
+    .icons { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 34px 8px 8px; gap: 6px; }
+    .icon { width: 82px; }
+    .icon span { font-size: 16px; }
+    .tile { width: 50px; height: 50px; }
+    .desktop { padding: 0 10px 110px; }
+    .window, .window.open {
+      position: relative !important; left: auto !important; top: auto !important; width: 100% !important;
+      height: auto !important; max-height: none; min-width: 0; margin-bottom: 18px;
+    }
+    .window:not(.open) { display: none; }
+    .split { flex-direction: column; }
+    .split .left { width: 100%; }
+    .rows { max-height: none; }
+    .row { padding-left: 14px; }
+    .gal { flex-direction: column; }
+    .albums { width: 100%; border-right: 0; border-bottom: 1px solid #b9c0c8; }
+    .thumbs { grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 14px; }
+    .viewer { height: 60vh; }
+    .menu:not(.logo):not(.keep) { display: none; }
+    .status .hide-m { display: none; }
+    .dock { gap: 2px; padding: 6px 8px 8px; }
+    .dock button { width: 42px; height: 46px; }
+    .dock svg { width: 40px; height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== MENU BAR ======================== -->
+<nav class="menubar">
+  <div class="menu logo">
+    <button>jye</button>
+    <div class="dropdown">
+      <button data-open="w-about">About Jaden Yo-Eco</button>
+      <hr />
+      <button data-open="w-contact">Contact...</button>
+    </div>
+  </div>
+  <div class="menu keep">
+    <button>File</button>
+    <div class="dropdown">
+      <button data-open="w-work">Open Selected Work</button>
+      <button data-open="w-design">Open Design Work</button>
+      <button data-open="w-stats">Get Info</button>
+      <hr />
+      <!-- Drop your resume PDF in the project root as resume.pdf -->
+      <a href="/resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
+    </div>
+  </div>
+  <div class="menu">
+    <button>Edit</button>
+    <div class="dropdown">
+      <button data-open="w-about">About.rtf</button>
+      <button data-open="w-names">Worn By</button>
+    </div>
+  </div>
+  <div class="menu keep">
+    <button>Social</button>
+    <div class="dropdown">
+      <!-- Replace the # links with your real profile URLs -->
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">TikTok</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <hr />
+      <a href="https://enternostalgia.com" target="_blank" rel="noopener">enternostalgia.com</a>
+    </div>
+  </div>
+  <div class="menu">
+    <button>Special</button>
+    <div class="dropdown">
+      <button id="cleanup">Clean Up</button>
+      <button id="closeall">Close All Windows</button>
+      <hr />
+      <button onclick="location.reload()">Restart...</button>
+    </div>
+  </div>
+  <div class="status">
+    <svg class="hide-m" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="#3a86e8" stroke-width="1.8"/><path d="M10 10l4.5 4.5" stroke="#3a86e8" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="hide-m" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.5" fill="#333"/><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="clock"></span>
+  </div>
+</nav>
+
+<!-- ======================== DESKTOP ICONS ======================== -->
+<div class="icons">
+  <button class="icon" data-open="w-work">
+    <div class="tile"><svg viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="30" rx="4" fill="#fff"/><path d="M4 10a4 4 0 014-4h24a4 4 0 014 4v5H4z" fill="#d8392e"/><text x="20" y="31" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="14" fill="#333">26</text></svg></div>
+    <span>selected work</span>
+  </button>
+  <button class="icon" data-open="w-design">
+    <div class="tile"><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="26" rx="2" fill="#fff" stroke="#888"/><rect x="7" y="11" width="26" height="17" fill="#5b8fd6"/><path d="M7 28l8-9 6 6 4-4 8 7z" fill="#3c7a2f"/><circle cx="27" cy="15" r="2.5" fill="#ffd34d"/></svg></div>
+    <span>design work</span>
+  </button>
+  <button class="icon" data-open="w-about">
+    <div class="tile"><svg viewBox="0 0 40 40"><path d="M8 3h18l7 7v27H8z" fill="#fff" stroke="#9a9a9a"/><path d="M26 3v7h7" fill="#e5e5e5" stroke="#9a9a9a"/><path d="M12 16h17M12 20h17M12 24h17M12 28h11" stroke="#7a9bd0" stroke-width="1.5"/></svg></div>
+    <span>about</span>
+  </button>
+  <button class="icon" data-open="w-stats">
+    <div class="tile"><svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="5" fill="#2b2b2b"/><rect x="9" y="22" width="5" height="9" fill="#5cc8ff"/><rect x="17" y="14" width="5" height="17" fill="#7ee36b"/><rect x="25" y="9" width="5" height="22" fill="#ffb020"/></svg></div>
+    <span>numbers</span>
+  </button>
+  <button class="icon" data-open="w-names">
+    <div class="tile"><svg viewBox="0 0 40 40"><path d="M13 5l-10 7 4 7 4-2v19h18V17l4 2 4-7-10-7c-1 4-4 6-7 6s-6-2-7-6z" fill="#f4f1ea" stroke="#555" stroke-width="1.2"/><text x="20" y="27" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="9">N</text></svg></div>
+    <span>worn by</span>
+  </button>
+  <button class="icon" data-open="w-contact">
+    <div class="tile"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="23" rx="2" fill="#fff" stroke="#888"/><path d="M4 10l16 12 16-12" fill="none" stroke="#3a86e8" stroke-width="2"/></svg></div>
+    <span>contact</span>
+  </button>
+  <a class="icon" href="https://enternostalgia.com" target="_blank" rel="noopener" style="text-decoration:none">
+    <!-- NOSTALGIA logo: save it as /images/nostalgia-logo.png (transparent PNG works best).
+         Until that file exists, the placeholder "N" badge shows instead. -->
+    <div class="tile logo-tile">
+      <img src="/images/nostalgia-logo.png" alt="NOSTALGIA" onerror="this.remove()">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff" stroke="#333" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="20">N</text></svg>
+    </div>
+    <span>nostalgia</span>
+  </a>
+</div>
+
+<main class="desktop">
+
+  <!-- ======================== SELECTED WORK (Tour Dates style) ======================== -->
+  <section class="window" id="w-work" style="left:110px; top:62px; width:980px; height:640px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>Selected Work</h2></div>
+    <div class="split">
+      <div class="left">
+        <div class="dayhead">
+          <div class="cal"><b id="cal-day">FRI</b><i id="cal-num">11</i></div>
+          <h3>Jaden Yo-Eco</h3>
+        </div>
+        <div class="rows" id="rows"></div>
+      </div>
+      <div class="right"><div class="poster" id="poster"></div></div>
+    </div>
+    <div class="statusbar"><span id="count"></span><span>Bay Area, CA</span></div>
+  </section>
+
+  <!-- ======================== DESIGN WORK (gallery) ======================== -->
+  <section class="window" id="w-design" style="left:160px; top:80px; width:900px; height:600px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>Design Work</h2></div>
+    <div class="gal">
+      <nav class="albums" id="albums"></nav>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="statusbar"><span id="gal-count"></span><span>click a photo to open it</span></div>
+  </section>
+
+  <!-- ======================== IMAGE VIEWER (Preview) ======================== -->
+  <section class="window" id="w-viewer" style="left:260px; top:60px; width:760px; height:620px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2 id="viewer-title">Preview</h2></div>
+    <div class="viewer" id="viewer"></div>
+    <div class="vbar">
+      <button class="aqua gray" id="prev">&#9664;</button>
+      <span class="cap" id="viewer-cap"></span>
+      <button class="aqua gray" id="next">&#9654;</button>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT (TextEdit) ======================== -->
+  <section class="window" id="w-about" style="left:220px; top:120px; width:560px; height:520px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>About.rtf</h2></div>
+    <div class="ruler"></div>
+    <div class="content doc">
+      <h1>Jaden Yo-Eco</h1>
+      <div class="sub">Co-Founder + Creative Director, NOSTALGIA</div>
+      <p>I started NOSTALGIA with my co-founder Humbert Lee in high school, selling out of our cars. Today it is a DTC streetwear brand with $2M+ in lifetime revenue, 170K+ followers across Instagram and TikTok, and an officially licensed NFL x Super Bowl LX release.</p>
+      <p>My lane is men's tops. Our Barong-inspired pieces have sold over 5,000 units, and a lot of what we put out is rooted in being Filipino and growing up in San Francisco.</p>
+      <p>At Shoe Palace I design licensed collections for Disney, Looney Tunes, Marvel and others. I also run artist management and creative operations for Karri, including tour merch for his 37-show run supporting Jhené Aiko.</p>
+      <p>Tools: Adobe Creative Suite, Figma, Canva, CapCut, Meta Ads, Klaviyo.</p>
+    </div>
+  </section>
+
+  <!-- ======================== NUMBERS (Get Info) ======================== -->
+  <section class="window" id="w-stats" style="left:520px; top:150px; width:360px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>NOSTALGIA Info</h2></div>
+    <div class="content info">
+      <div class="head"><span class="logo-tile" style="display:flex"><img src="/images/nostalgia-logo.png" alt="NOSTALGIA" style="width:44px;height:44px;object-fit:contain" onerror="this.remove()"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#333" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="20">N</text></svg></span><div><b>NOSTALGIA</b><br/><span style="color:#777">Co-founded with Humbert Lee</span></div></div>
+      <table>
+        <tr><td>Lifetime revenue:</td><td>$2M+</td></tr>
+        <tr><td>Barong pieces sold:</td><td>5,000+</td></tr>
+        <tr><td>Instagram:</td><td>86K</td></tr>
+        <tr><td>TikTok:</td><td>86K</td></tr>
+        <tr><td>Blxst reel views:</td><td>789K</td></tr>
+        <tr><td>Karri monthly streams:</td><td>2M+</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================== WORN BY ======================== -->
+  <section class="window" id="w-names" style="left:380px; top:200px; width:380px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>Worn By</h2></div>
+    <div class="content"><!-- Photos: /images/worn-by/<name>.jpg, square, about 400x400 -->
+      <div class="namegrid"><div><span class="av"><img src="/images/worn-by/yg.jpg" alt="YG" onerror="this.remove()"></span>YG</div><div><span class="av"><img src="/images/worn-by/blxst.jpg" alt="Blxst" onerror="this.remove()"></span>Blxst</div><div><span class="av"><img src="/images/worn-by/toosii.jpg" alt="Toosii" onerror="this.remove()"></span>Toosii</div><div><span class="av"><img src="/images/worn-by/shordie-boo.jpg" alt="Shordie Boo" onerror="this.remove()"></span>Shordie Boo</div><div><span class="av"><img src="/images/worn-by/larry-june.jpg" alt="Larry June" onerror="this.remove()"></span>Larry June</div><div><span class="av"><img src="/images/worn-by/karri.jpg" alt="Karri" onerror="this.remove()"></span>Karri</div></div></div>
+    <div class="statusbar"><span>6 items</span><span></span></div>
+  </section>
+
+  <!-- ======================== CONTACT (Mail) ======================== -->
+  <section class="window" id="w-contact" style="left:300px; top:180px; width:480px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>New Message</h2></div>
+    <div class="content mail">
+      <div class="field"><span>To:</span><span>jadenyoeco@gmail.com</span></div>
+      <div class="field"><span>Subject:</span><span>Let's work together</span></div>
+      <div class="msg">Open to Creative Director, Brand Creative, Apparel Design and Creative Producer roles, plus freelance and brand consulting.</div>
+      <div class="actions">
+        <a class="aqua" href="mailto:jadenyoeco@gmail.com">Send Email</a>
+        <a class="aqua gray" href="https://enternostalgia.com" target="_blank" rel="noopener">enternostalgia.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TRASH ======================== -->
+  <section class="window" id="w-trash" style="left:420px; top:240px; width:340px; height:220px;">
+    <div class="titlebar"><div class="lights"><button class="l-close"></button><button class="l-min"></button><button class="l-max"></button></div><h2>Trash</h2></div>
+    <div class="content" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;padding:20px;text-align:center">Nothing in here. Every idea gets used eventually.</div>
+    <div class="statusbar"><span>0 items</span><span></span></div>
+  </section>
+</main>
+
+<!-- ======================== DOCK ======================== -->
+<div class="dock-wrap">
+  <div class="dock" id="dock">
+    <button data-open="w-work" data-win="w-work"><span class="tip">Selected Work</span>
+      <svg viewBox="0 0 54 54"><rect x="5" y="6" width="44" height="44" rx="6" fill="#fff"/><path d="M5 12a6 6 0 016-6h32a6 6 0 016 6v8H5z" fill="#d8392e"/><path d="M12 28h12M12 33h18M12 38h8" stroke="#bbb" stroke-width="2.5"/><path d="M30 28h12" stroke="#d8392e" stroke-width="2.5"/><circle cx="16" cy="6" r="2.5" fill="#888"/><circle cx="38" cy="6" r="2.5" fill="#888"/></svg>
+    </button>
+    <button data-open="w-design" data-win="w-design"><span class="tip">Design Work</span>
+      <svg viewBox="0 0 54 54"><rect x="5" y="9" width="44" height="36" rx="3" fill="#fff" stroke="#888"/><rect x="9" y="13" width="36" height="24" fill="#5b8fd6"/><path d="M9 37l11-12 8 8 6-6 11 10z" fill="#3c7a2f"/><circle cx="37" cy="19" r="3.5" fill="#ffd34d"/></svg>
+    </button>
+    <button data-open="w-about" data-win="w-about"><span class="tip">About.rtf</span>
+      <svg viewBox="0 0 54 54"><rect x="8" y="5" width="38" height="45" rx="2" fill="#efe2c4" stroke="#8a6d3b"/><rect x="12" y="9" width="30" height="37" fill="#fffdf4"/><path d="M16 16h22M16 21h22M16 26h16" stroke="#999" stroke-width="1.5"/><path d="M30 42l12-14 3 3-12 14-4 1z" fill="#ff8a1c" stroke="#a5520b"/></svg>
+    </button>
+    <button data-open="w-stats" data-win="w-stats"><span class="tip">Numbers</span>
+      <svg viewBox="0 0 54 54"><rect x="4" y="8" width="46" height="34" rx="4" fill="#ddd" stroke="#888"/><rect x="8" y="12" width="38" height="26" fill="#1d3f8a"/><path d="M23 19v12l9-6z" fill="#fff"/><rect x="20" y="42" width="14" height="5" fill="#aaa"/><rect x="14" y="47" width="26" height="3" rx="1.5" fill="#999"/></svg>
+    </button>
+    <button data-open="w-names" data-win="w-names"><span class="tip">Worn By</span>
+      <svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#111"/><circle cx="27" cy="27" r="18" fill="none" stroke="#333"/><circle cx="27" cy="27" r="12" fill="none" stroke="#333"/><circle cx="27" cy="27" r="7" fill="#f6b400"/><circle cx="27" cy="27" r="2" fill="#111"/></svg>
+    </button>
+    <button data-open="w-contact" data-win="w-contact"><span class="tip">Mail</span>
+      <svg viewBox="0 0 54 54"><rect x="4" y="12" width="46" height="32" rx="3" fill="#f5f5f5" stroke="#8a8a8a"/><path d="M4 14l23 17 23-17" fill="none" stroke="#3a86e8" stroke-width="2.5"/><rect x="36" y="16" width="10" height="11" fill="#fff" stroke="#d8392e" stroke-dasharray="2 1"/></svg>
+    </button>
+    <a href="/resume.pdf" target="_blank" rel="noopener" style="display:contents"><button><span class="tip">Resume.pdf</span>
+      <svg viewBox="0 0 54 54"><path d="M11 4h24l9 9v37H11z" fill="#fff" stroke="#999"/><path d="M35 4v9h9" fill="#e5e5e5" stroke="#999"/><rect x="15" y="30" width="25" height="11" rx="2" fill="#c8302a"/><text x="27.5" y="38.5" text-anchor="middle" font-family="Helvetica" font-weight="700" font-size="8" fill="#fff">PDF</text><path d="M16 17h20M16 22h20" stroke="#bbb" stroke-width="2"/></svg>
+    </button></a>
+    <button data-open="w-trash" data-win="w-trash"><span class="tip">Trash</span>
+      <svg viewBox="0 0 54 54"><path d="M12 14h30l-3 36H15z" fill="rgba(220,235,245,.85)" stroke="#7a8a99"/><path d="M18 18l1 28M27 18v28M36 18l-1 28" stroke="#9aaaba"/><ellipse cx="27" cy="14" rx="16" ry="4" fill="#c9d6e0" stroke="#7a8a99"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   EDIT YOUR PROJECTS HERE
+   info:   1 to 2 sentences shown in Details
+   role:   what you did
+   result: one number or outcome (leave "" to hide)
+   video:  an .mp4 in your project, e.g. "/videos/work/superbowl-lx.mp4",
+           OR a YouTube / Vimeo link. If the file is missing, the image shows instead.
+   img:    still image / video cover, e.g. "/images/work/superbowl-lx.jpg"
+   link:   optional URL; shows a "View Project" button
+   ========================================================= */
+const WORK = [
+  {
+    year: "2026", title: "NFL x Super Bowl LX", client: "NOSTALGIA / Fanatics",
+    info: "Officially licensed Super Bowl LX sweatshirt sold through NFL team pro shops. The graphic pulls from 1950s chainstitch tops; the shoot leans West Coast with a lowrider.",
+    role: "Creative direction, graphic design, casting, campaign shoot",
+    result: "Sold in NFL team pro shops",
+    video: "/videos/work/superbowl-lx.mp4", img: "/images/work/superbowl-lx.jpg", link: "",
+    tags: ["creative direction", "graphic design", "production"]
+  },
+  {
+    year: "2026", title: "Blxst x Grandma", client: "NOSTALGIA campaign",
+    info: "A campaign starring Blxst and my grandma, made for his mostly Filipino fan base.",
+    role: "Concept, creative direction, talent",
+    result: "789K views, 54K likes on Instagram",
+    video: "/videos/work/blxst-grandma.mp4", img: "/images/work/blxst-grandma.jpg", link: "",
+    tags: ["campaign", "social", "talent"]
+  },
+  {
+    year: "2026", title: "Karri Tour Merch", client: "Jhené Aiko tour, support run",
+    info: "Tour merch for Karri's 37-show support run on Jhené Aiko's tour.",
+    role: "Merch design, artist management, tour management",
+    result: "37 shows",
+    video: "/videos/work/karri-tour.mp4", img: "/images/work/karri-tour.jpg", link: "",
+    tags: ["merch", "tour", "artist management"]
+  },
+  {
+    year: "Now", title: "Licensed Collections", client: "Shoe Palace",
+    info: "Licensed apparel collections for Shoe Palace with Disney, Looney Tunes, Marvel and more.",
+    role: "Product design",
+    result: "",
+    video: "/videos/work/shoe-palace-licensed.mp4", img: "/images/work/shoe-palace-licensed.jpg", link: "",
+    tags: ["product design", "licensing", "apparel"]
+  },
+  {
+    year: "2025", title: "TAAF Jacket", client: "The Asian American Foundation",
+    info: "A jacket designed with my co-founder that blends our two cultures, plus a sit-down with TAAF on identity, memory and place.",
+    role: "Apparel design, interview",
+    result: "",
+    video: "/videos/work/taaf-jacket.mp4", img: "/images/work/taaf-jacket.jpg", link: "",
+    tags: ["apparel", "collaboration"]
+  },
+  {
+    year: "2023", title: "Barong with Apo Whang-Od", client: "NOSTALGIA / Vogue Philippines",
+    info: "A custom Barong Tagalog made with Apo Whang-Od in Buscalan village, Philippines.",
+    role: "Design, collaboration",
+    result: "Featured in Vogue Philippines, April 2023",
+    video: "/videos/work/barong-whang-od.mp4", img: "/images/work/barong-whang-od.jpg", link: "",
+    tags: ["heritage", "collaboration", "press"]
+  },
+  {
+    year: "Archive", title: "Larry June + Blxst Merch", client: "Artist merch",
+    info: "Graphic tees and merch for Larry June and Blxst.",
+    role: "Graphic design",
+    result: "",
+    video: "/videos/work/larry-june-blxst.mp4", img: "/images/work/larry-june-blxst.jpg", link: "",
+    tags: ["merch", "graphic design"]
+  }
+];
+
+/* ---------- build the list ---------- */
+const rows = document.getElementById("rows");
+document.getElementById("count").textContent = WORK.length + " items";
+WORK.forEach((p, i) => {
+  const r = document.createElement("div");
+  r.className = "row"; r.dataset.i = i;
+  r.innerHTML = `
+    <div class="meta"><div class="t">${p.title}</div><div class="s">${p.client}</div><div class="yr">${p.year}</div></div>
+    <button class="aqua" data-show="${i}">Details</button>`;
+  rows.appendChild(r);
+});
+
+function embedUrl(u) {
+  let m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if (m) return `https://www.youtube.com/embed/${m[1]}?rel=0`;
+  m = u.match(/vimeo\.com\/(\d+)/);
+  if (m) return `https://player.vimeo.com/video/${m[1]}`;
+  return null;
+}
+function imgHTML(p) {
+  return p.img
+    ? `<img src="${p.img}" alt="${p.title}" onerror="this.outerHTML='<span class=ph>add video or image</span>'">`
+    : `<span class="ph">add video or image</span>`;
+}
+/* Remembers which .mp4 files exist so the panel never has to swap layouts. */
+const videoOK = {};
+function videoReady(el, i) { videoOK[i] = true; el.classList.add("ready"); }
+function videoMissing(el, i) { videoOK[i] = false; const v = el.closest("video"); if (v) v.remove(); }
+function mediaHTML(p, i) {
+  let inner = imgHTML(p);                       // image always sits underneath
+  if (p.video) {
+    const em = embedUrl(p.video);
+    if (em) {
+      inner += `<iframe src="${em}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    } else if (videoOK[i] !== false) {          // skip files we already know are missing
+      inner += `<video controls playsinline preload="metadata" class="${videoOK[i] ? "ready" : ""}" ${p.img ? `poster="${p.img}"` : ""}
+        onloadedmetadata="videoReady(this, ${i})">
+        <source src="${p.video}" type="video/mp4" onerror="videoMissing(this, ${i})"></video>`;
+    }
+  }
+  return `<div class="frame">${inner}</div>`;
+}
+/* Preload every project image so switching is instant. */
+WORK.forEach(p => { if (p.img) { const im = new Image(); im.src = p.img; } });
+
+function show(i, quiet) {
+  const p = WORK[i];
+  rows.querySelectorAll(".row").forEach(r => r.classList.toggle("sel", +r.dataset.i === i));
+  const poster = document.getElementById("poster");
+  poster.classList.remove("fade"); void poster.offsetWidth; poster.classList.add("fade");
+  document.getElementById("poster").innerHTML = `
+    <h4>${p.title}</h4>
+    <div class="with">${p.client.toLowerCase()}</div>
+    ${mediaHTML(p, i)}
+    <p>${p.info}</p>
+    <table class="facts">
+      <tr><td>role</td><td>${p.role}</td></tr>
+      <tr><td>year</td><td>${p.year}</td></tr>
+      ${p.result ? `<tr><td>result</td><td>${p.result}</td></tr>` : ""}
+    </table>
+    <div class="tags">${p.tags.join(" / ")}</div>
+    ${p.link ? `<a class="aqua" style="margin-top:14px" href="${p.link}" target="_blank" rel="noopener">View Project</a>` : ""}
+    <div class="foot">jadenyoeco.com</div>`;
+  const right = document.querySelector("#w-work .right"); if (right) right.scrollTop = 0;
+  if (!quiet && window.matchMedia("(max-width: 820px)").matches) document.getElementById("poster").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+show(0, true);
+
+/* =========================================================
+   DESIGN WORK GALLERY
+   Each album is a collection. Put images in your Vercel project,
+   e.g. /images/villains/01.jpg, and list them under "images".
+   Leave src as "" to show an empty slot.
+   ========================================================= */
+const ALBUMS = [
+  {
+    name: "Disney Villains",
+    sub: "Shoe Palace x Disney Villains. Licensed apparel graphics.",
+    images: [
+      { src: "/images/villains/01.png", title: "Villains 01" },
+      { src: "/images/villains/02.png", title: "Villains 02" },
+      { src: "/images/villains/03.png", title: "Villains 03" },
+      { src: "/images/villains/04.png", title: "Villains 04" },
+      { src: "/images/villains/05.png", title: "Villains 05" },
+      { src: "/images/villains/06.png", title: "Villains 06" }
+    ]
+  },
+  {
+    name: "NOSTALGIA",
+    sub: "Apparel I designed for NOSTALGIA, the brand I co-founded.",
+    images: [1, 2, 3, 4, 5, 6].map(n => ({ src: `/images/nostalgia/0${n}.png`, title: `NOSTALGIA 0${n}` }))
+  },
+  {
+    name: "Tour Merch",
+    sub: "Merch for artists on the road.",
+    images: [1, 2, 3, 4, 5, 6].map(n => ({ src: `/images/tour-merch/0${n}.png`, title: `Tour Merch 0${n}` }))
+  },
+  {
+    name: "Freelance",
+    sub: "Independent design and brand work.",
+    images: [1, 2, 3, 4, 5, 6].map(n => ({ src: `/images/freelance/0${n}.png`, title: `Freelance 0${n}` }))
+  }
+  // To give images real titles or add more, write them out like the Disney Villains list above.
+];
+
+const albumsEl = document.getElementById("albums");
+const thumbsEl = document.getElementById("thumbs");
+let curAlbum = -1, viewList = [], viewIdx = 0;
+const albumIcon = `<svg viewBox="0 0 18 18"><rect x="1" y="3" width="16" height="12" rx="1.5" fill="#fff" stroke="#6d7a88"/><path d="M2 14l5-5 3 3 2-2 4 4z" fill="#6d9be0"/></svg>`;
+
+function allImages() { return ALBUMS.flatMap(a => a.images.map(im => ({ ...im, album: a.name }))); }
+
+function renderAlbums() {
+  const total = allImages().length;
+  albumsEl.innerHTML = `<h5>Library</h5>
+    <button data-album="-1" class="${curAlbum === -1 ? "sel" : ""}">${albumIcon}All Design Work <span style="margin-left:auto;opacity:.7">${total}</span></button>
+    <h5>Albums</h5>` +
+    ALBUMS.map((a, i) => `<button data-album="${i}" class="${curAlbum === i ? "sel" : ""}">${albumIcon}${a.name} <span style="margin-left:auto;opacity:.7">${a.images.length}</span></button>`).join("");
+}
+
+function renderThumbs() {
+  viewList = curAlbum === -1 ? allImages() : ALBUMS[curAlbum].images.map(im => ({ ...im, album: ALBUMS[curAlbum].name }));
+  const head = curAlbum === -1
+    ? `<div class="gal-head">All Design Work<small>${ALBUMS.length} album${ALBUMS.length > 1 ? "s" : ""}</small></div>`
+    : `<div class="gal-head">${ALBUMS[curAlbum].name}<small>${ALBUMS[curAlbum].sub}</small></div>`;
+  thumbsEl.innerHTML = head + viewList.map((im, i) => `
+    <div class="thumb" data-img="${i}">
+      <div class="pic">${im.src ? `<img src="${im.src}" alt="${im.title}" loading="lazy" onerror="this.outerHTML='<span class=ph>add image<br>${im.src}</span>'">` : `<span class="ph">add image</span>`}</div>
+      <span>${im.title}</span>
+    </div>`).join("");
+  document.getElementById("gal-count").textContent = viewList.length + " photos";
+}
+
+function openImage(i) {
+  viewIdx = (i + viewList.length) % viewList.length;
+  const im = viewList[viewIdx];
+  document.getElementById("viewer-title").textContent = im.title;
+  document.getElementById("viewer-cap").textContent = `${im.album}  /  ${viewIdx + 1} of ${viewList.length}`;
+  document.getElementById("viewer").innerHTML = im.src
+    ? `<img src="${im.src}" alt="${im.title}" onerror="this.outerHTML='<span class=ph>add image: ${im.src}</span>'">`
+    : `<span class="ph">add image</span>`;
+  thumbsEl.querySelectorAll(".thumb").forEach(t => t.classList.toggle("sel", +t.dataset.img === viewIdx));
+  openWin("w-viewer");
+}
+
+albumsEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-album]"); if (!b) return;
+  curAlbum = +b.dataset.album; renderAlbums(); renderThumbs();
+});
+thumbsEl.addEventListener("click", e => {
+  const t = e.target.closest("[data-img]"); if (t) openImage(+t.dataset.img);
+});
+document.getElementById("prev").onclick = () => openImage(viewIdx - 1);
+document.getElementById("next").onclick = () => openImage(viewIdx + 1);
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("w-viewer").classList.contains("active")) return;
+  if (e.key === "ArrowLeft") openImage(viewIdx - 1);
+  if (e.key === "ArrowRight") openImage(viewIdx + 1);
+});
+curAlbum = 0; renderAlbums(); renderThumbs();
+
+/* ---------- window manager ---------- */
+let z = 10;
+const mobile = () => window.matchMedia("(max-width: 820px)").matches;
+const start = {};
+document.querySelectorAll(".window").forEach(w => start[w.id] = { left: w.style.left, top: w.style.top, width: w.style.width, height: w.style.height });
+
+function focusWin(w) {
+  document.querySelectorAll(".window").forEach(x => x.classList.remove("active"));
+  w.classList.add("active"); w.style.zIndex = ++z;
+}
+function syncDock() {
+  document.querySelectorAll(".dock [data-win]").forEach(b =>
+    b.classList.toggle("running", document.getElementById(b.dataset.win).classList.contains("open")));
+}
+function openWin(id, quiet) {
+  const w = document.getElementById(id);
+  w.classList.add("open"); focusWin(w); syncDock();
+  if (mobile() && !quiet) w.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeWin(w) { w.classList.remove("open"); w.classList.remove("active"); syncDock(); }
+
+document.addEventListener("click", e => {
+  const show_ = e.target.closest("[data-show]");
+  if (show_) { show(+show_.dataset.show); return; }
+  const row = e.target.closest(".row");
+  if (row && !e.target.closest("a")) { show(+row.dataset.i); return; }
+  const op = e.target.closest("[data-open]");
+  if (op && !op.classList.contains("icon")) { closeMenus(); openWin(op.dataset.open); return; }
+  if (op && mobile()) { openWin(op.dataset.open); return; }
+  const w = e.target.closest(".window");
+  if (e.target.closest(".l-close") || e.target.closest(".l-min")) { closeWin(w); return; }
+  if (e.target.closest(".l-max") && !mobile()) {
+    if (w.dataset.max) {
+      Object.assign(w.style, JSON.parse(w.dataset.max)); delete w.dataset.max;
+    } else {
+      w.dataset.max = JSON.stringify({ left: w.style.left, top: w.style.top, width: w.style.width, height: w.style.height });
+      Object.assign(w.style, { left: "10px", top: "32px", width: (innerWidth - 160) + "px", height: (innerHeight - 140) + "px" });
+    }
+  }
+});
+
+/* drag by title bar */
+document.querySelectorAll(".window").forEach(w => {
+  w.addEventListener("pointerdown", () => focusWin(w));
+  const bar = w.querySelector(".titlebar");
+  bar.addEventListener("pointerdown", e => {
+    if (mobile() || e.target.closest(".lights")) return;
+    const sx = e.clientX, sy = e.clientY, ox = w.offsetLeft, oy = w.offsetTop;
+    bar.setPointerCapture(e.pointerId);
+    const mv = ev => {
+      w.style.left = Math.min(innerWidth - 80, Math.max(80 - w.offsetWidth, ox + ev.clientX - sx)) + "px";
+      w.style.top = Math.min(innerHeight - 100, Math.max(22, oy + ev.clientY - sy)) + "px";
+    };
+    const up = () => { bar.removeEventListener("pointermove", mv); bar.removeEventListener("pointerup", up); };
+    bar.addEventListener("pointermove", mv); bar.addEventListener("pointerup", up);
+  });
+});
+
+/* desktop icons: click selects, double click opens */
+document.querySelectorAll(".icon").forEach(ic => {
+  ic.addEventListener("click", () => {
+    if (mobile()) return;
+    document.querySelectorAll(".icon").forEach(x => x.classList.remove("selected"));
+    ic.classList.add("selected");
+  });
+  if (ic.dataset.open) ic.addEventListener("dblclick", () => openWin(ic.dataset.open));
+});
+document.addEventListener("pointerdown", e => {
+  if (!e.target.closest(".icon")) document.querySelectorAll(".icon").forEach(x => x.classList.remove("selected"));
+});
+
+/* menus */
+const menus = document.querySelectorAll(".menu");
+function closeMenus() { menus.forEach(m => m.classList.remove("open")); }
+menus.forEach(m => {
+  m.querySelector(":scope > button").addEventListener("click", e => {
+    e.stopPropagation(); const was = m.classList.contains("open"); closeMenus(); if (!was) m.classList.add("open");
+  });
+  m.addEventListener("mouseenter", () => {
+    if ([...menus].some(x => x.classList.contains("open"))) { closeMenus(); m.classList.add("open"); }
+  });
+});
+document.addEventListener("click", e => { if (!e.target.closest(".menu")) closeMenus(); });
+document.getElementById("cleanup").onclick = () => {
+  document.querySelectorAll(".window").forEach(w => { Object.assign(w.style, start[w.id]); delete w.dataset.max; }); closeMenus();
+};
+document.getElementById("closeall").onclick = () => { document.querySelectorAll(".window").forEach(closeWin); closeMenus(); };
+
+/* clock + calendar icon, same format as the menu bar on the reference */
+function tick() {
+  const d = new Date();
+  const day = d.toLocaleDateString("en-US", { weekday: "short" });
+  document.getElementById("clock").textContent =
+    `${day}, ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })} ${d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+  document.getElementById("cal-day").textContent = day.toUpperCase();
+  document.getElementById("cal-num").textContent = d.getDate();
+}
+tick(); setInterval(tick, 15000);
+
+/* fit the work window to the screen and open it */
+(function () {
+  const w = document.getElementById("w-work");
+  if (!mobile()) {
+    const width = Math.min(980, innerWidth - 220);
+    w.style.width = width + "px";
+    w.style.height = Math.min(640, innerHeight - 150) + "px";
+    w.style.left = Math.max(20, (innerWidth - 150 - width) / 2) + "px";
+    start["w-work"] = { left: w.style.left, top: w.style.top, width: w.style.width, height: w.style.height };
+  }
+  openWin("w-work", true);
+})();
+</script>
+</body>
+</html>
